@@ -2,3 +2,7 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: true
+
+overrides:
+  # Drizzle Kit's legacy loader pins an esbuild version affected by GHSA-67mh-4wv8-2f99.
+  '@esbuild-kit/core-utils>esbuild': 0.25.12

@@ -1,0 +1,15 @@
+# Replace these placeholders with the Dev Dashboard client ID and public HTTPS URL.
+name = "Sync Console"
+client_id = "replace-with-dev-dashboard-client-id"
+application_url = "https://sync.example.com"
+embedded = false
+
+[access_scopes]
+scopes = "read_orders,write_products,write_inventory,read_locations,write_online_store_navigation,read_publications,write_publications"
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["orders/create", "orders/paid", "orders/cancelled"]
+uri = "/api/shopify/webhooks"

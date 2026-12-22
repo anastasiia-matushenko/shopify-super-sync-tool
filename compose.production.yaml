@@ -1,0 +1,80 @@
+x-sync-image: &sync-image
+  image: sync-console:local
+  build: .
+  env_file: .env.production
+  init: true
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: sync_service
+      POSTGRES_USER: sync_service
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sync_service -d sync_service']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *sync-image
+    command: ['node', '--import', 'tsx', 'scripts/migrate.ts']
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    <<: *sync-image
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000').then(({status}) => process.exit(status === 401 ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped
+
+  worker:
+    <<: *sync-image
+    command: ['node', '--import', 'tsx', 'src/server/worker.ts']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 2m
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2-alpine
+    command:
+      [
+        'caddy',
+        'reverse-proxy',
+        '--from',
+        '${SYNC_DOMAIN:?Set SYNC_DOMAIN in .env.production}',
+        '--to',
+        'web:3000',
+      ]
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - tls:/data
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  database:
+  tls:

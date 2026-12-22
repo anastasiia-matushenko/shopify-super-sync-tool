@@ -1,0 +1,1 @@
+ALTER TABLE "navkolo_catalog_settings" ADD COLUMN "warehouse_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

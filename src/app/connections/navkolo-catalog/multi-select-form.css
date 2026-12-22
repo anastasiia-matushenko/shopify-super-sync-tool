@@ -1,0 +1,64 @@
+.navkolo-picker__control {
+  min-height: 42px;
+  padding: 3px 9px;
+  border: 1px solid #c8d6d3;
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: text;
+}
+
+.navkolo-picker__control.navkolo-picker__control--is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #dcece6;
+}
+
+.navkolo-picker__value-container,
+.navkolo-picker__indicators {
+  gap: 6px;
+}
+
+.navkolo-picker__indicators,
+.navkolo-picker__placeholder {
+  color: var(--muted);
+}
+
+.navkolo-picker__menu {
+  margin-top: 5px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px #17232320;
+}
+
+.navkolo-picker__option,
+.navkolo-picker__menu-notice {
+  padding: 7px 10px;
+  border-radius: 5px;
+}
+
+.navkolo-picker__option.navkolo-picker__option--is-focused {
+  background: #e9f2ee;
+}
+
+.navkolo-picker__multi-value {
+  align-items: center;
+  background: #e9f2ee;
+  color: var(--accent-strong);
+  border-radius: 6px;
+}
+
+.navkolo-picker__multi-value__label {
+  padding: 4px 6px;
+}
+
+.navkolo-picker__multi-value__remove {
+  align-self: stretch;
+  padding: 0 5px;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+}
+
+.navkolo-picker__multi-value__remove:hover {
+  background: #d3e8df;
+}

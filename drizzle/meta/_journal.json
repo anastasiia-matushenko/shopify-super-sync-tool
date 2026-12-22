@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797941959195,
+      "tag": "0000_initial_sync_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797942301732,
+      "tag": "0001_integration_connections",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797948875200,
+      "tag": "0002_webhook_status_and_poll_schedules",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797949298820,
+      "tag": "0003_navkolo_reservation_warehouse",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797950593927,
+      "tag": "0004_navkolo_catalog_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797951476786,
+      "tag": "0005_navkolo_stock_warehouses",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797953757534,
+      "tag": "0006_shopify_catalog_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797957108307,
+      "tag": "0007_prom_yml_characteristics",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797958726062,
+      "tag": "0008_characteristic_mappings",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797959174465,
+      "tag": "0009_shopify_catalog_visibility",
+      "breakpoints": true
+    }
+  ]
+}

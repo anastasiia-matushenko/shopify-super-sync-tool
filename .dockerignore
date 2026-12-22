@@ -1,0 +1,11 @@
+.env*
+.git
+.idea
+.next
+node_modules
+logs
+*.dump
+*.backup
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
